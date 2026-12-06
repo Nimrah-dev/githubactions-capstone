@@ -12,10 +12,12 @@ on:
         description: image tag
         type: string
         required: true
+      docker_username:
+        description: Docker Hub username
+        type: string
+        required: true   
 
     secrets:
-      docker_username:
-        required: true
       docker_token:
         required: true
 
@@ -38,8 +40,8 @@ jobs:
       - name: Login into Docker
         uses: docker/login-action@v3
         with:
-          username: ${{ vars.DOCKER_USERNAME}}
-          password: ${{ secrets.DOCKER_TOKEN}}
+          username: ${{ inputs.docker_username }}
+          password: ${{ secrets.docker_token }}
 
       - name: Generate short SHA
         id: sha
@@ -52,9 +54,12 @@ jobs:
           context: .
           push: true
           tags: |
-            ${{ vars.DOCKER_USERNAME }}/${{ inputs.image_name }}:${{ inputs.tag }}
-            ${{ vars.DOCKER_USERNAME }}/${{ inputs.image_name }}:sha-${{ steps.sha.outputs.short_sha }}
+             ${{ inputs.docker_username }}/${{ inputs.image_name }}:${{ inputs.tag }}
+             ${{ inputs.docker_username }}/${{ inputs.image_name }}:sha-${{ steps.sha.outputs.short_sha }}
+
 
       - name: Set image URL
         id: url
-        run: echo "image_url=${{  vars.DOCKER_USERNAME }}/${{ inputs.image_name }}:${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+        env:
+          IMAGE: ${{ inputs.docker_username }}/${{ inputs.image_name }}:${{ inputs.tag }}
+        run: echo "image_url=$IMAGE" >> "$GITHUB_OUTPUT"
