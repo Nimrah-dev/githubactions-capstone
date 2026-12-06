@@ -8,7 +8,7 @@ jobs:
   health-check:
     runs-on: ubuntu-latest
     env:
-      IMAGE: ${{ vars.DOCKERHUB_USER }}/github-actions-capstone:latest
+      IMAGE: ${{ vars.DOCKER_USERNAME }}/github-actions-capstone:latest
     steps:
       - name: Pull the docker image
         run: docker pull "$IMAGE"
