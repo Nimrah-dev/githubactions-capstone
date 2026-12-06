@@ -7,33 +7,36 @@ on:
 jobs:
   health-check:
     runs-on: ubuntu-latest
+    env:
+      IMAGE: ${{ vars.DOCKERHUB_USER }}/github-actions-capstone:latest
     steps:
-      - name: pulling docker image
-        run: docker pull ${{ secrets.DOCKER_USERNAME }}/github-actions-capstone:latest
+      - name: Pull the docker image
+        run: docker pull "$IMAGE"
 
       - name: run container
-        run: docker run -d -p 3000:3000 --name health-test ${{ secrets.DOCKER_USERNAME }}/github-actions-capstone:latest
+        run: docker run -d -p 3000:3000 --name health-test "$IMAGE"
 
       - name: health endpoints
         id: health
         run: |
             sleep 5 && response=$(curl -s http://localhost:3000/health)
-            if [ "$response" == '{"status":"ok"}' ]; then
-            echo "test=passed"  >> "$GITHUB_OUTPUT"
+            response=$(curl -s http://localhost:3000/health)
+            if [ "$response" = '{"status":"ok"}' ]; then
+              echo "test=passed" >> "$GITHUB_OUTPUT"
             else
-            echo "test=failed" >> "$GITHUB_OUTPUT"
-            exit 1
+              echo "test=failed" >> "$GITHUB_OUTPUT"
+              exit 1
             fi
 
-      - name: stopping and removing the container
+      - name: Stop and remove the container
         if: always()
-        run: docker stop health-test && docker rm health-test
-
+        run: docker rm -f health-test || true
+        
       - name: creating summary
         if: always()
         run: |
-          echo "## Health Check Report" >> $GITHUB_STEP_SUMMARY
-          echo "- Image: ${{ secrets.DOCKER_USERNAME }}/github-actions-capstone:latest" >> $GITHUB_STEP_SUMMARY
-          echo "- Status:  ${{ steps.health.outputs.test }}" >> $GITHUB_STEP_SUMMARY
-          echo "- Time: $(date)" >> $GITHUB_STEP_SUMMARY
+           echo "## Health Check Report" >> "$GITHUB_STEP_SUMMARY"
+           echo "- Image: $IMAGE" >> "$GITHUB_STEP_SUMMARY"
+           echo "- Status: ${{ steps.health.outputs.test }}" >> "$GITHUB_STEP_SUMMARY"
+           echo "- Time: $(date)" >> "$GITHUB_STEP_SUMMARY"
         
