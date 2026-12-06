@@ -19,7 +19,7 @@ jobs:
       - name: health endpoints
         id: health
         run: |
-            sleep 5 && response=$(curl -s http://localhost:3000/health)
+            sleep 5 
             response=$(curl -s http://localhost:3000/health)
             if [ "$response" = '{"status":"ok"}' ]; then
               echo "test=passed" >> "$GITHUB_OUTPUT"
