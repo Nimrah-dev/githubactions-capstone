@@ -131,6 +131,5 @@ docker rm -f capstone
 ## What I would add next
 
 - **Branch protection.** Require the pull request checks to pass before anything can be merged into `main`.
-- **A real deployment.** Replace the placeholder deploy step with a deployment to a server, using the image tagged with the commit hash.
 - **Rollback.** Use the `sha-` tags to redeploy an earlier version quickly.
 - **Failure notifications.** Send an email or Slack message when the scheduled health check fails.
