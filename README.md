@@ -130,9 +130,7 @@ docker rm -f capstone
 
 ## What I would add next
 
-- **Branch protection with required status checks.** The PR pipeline runs the tests, but nothing forces a pull request to pass them before merging. Requiring the checks on `main` would block broken code.
-- **A staging environment.** Deploy to staging first, run a smoke test against it, and only then promote the same image to production.
-- **A real deployment target.** Replace the placeholder deploy step with a deployment to a server, for example an Azure VM, using the image tagged with the commit hash.
-- **Rollback.** Because every image has a `sha-` tag, a manual workflow that takes a tag as input could redeploy any earlier version quickly.
-- **Failure notifications.** The health check runs unattended every 12 hours, so a failure should reach me by email or Slack instead of waiting in the Actions tab.
-- **Image vulnerability scanning.** Scan the image with Trivy and fail the pipeline on CRITICAL findings before it is pushed.
+- **Branch protection.** Require the pull request checks to pass before anything can be merged into `main`.
+- **A real deployment.** Replace the placeholder deploy step with a deployment to a server, for example an Azure VM, using the image tagged with the commit hash.
+- **Rollback.** Use the `sha-` tags to redeploy an earlier version quickly.
+- **Failure notifications.** Send an email or Slack message when the scheduled health check fails.
