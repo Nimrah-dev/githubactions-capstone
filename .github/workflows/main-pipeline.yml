@@ -3,10 +3,9 @@ name: main pipeline
 on:
   push:
     branches: [ main ]
-    
+
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   call-build-test:
@@ -26,30 +25,26 @@ jobs:
           echo "Test result: $TEST_RESULT"
           [ "$TEST_RESULT" = "passed" ]
 
-  call-reusable-docker-flow:  
-     needs: check-tests
-     uses: ./.github/workflows/reusable-docker.yml
-     with:
-       docker_username: ${{ vars.DOCKER_USERNAME }}
-       image_name: github-actions-capstone
-       tag: latest
-     secrets:
-       docker_token: ${{ secrets.DOCKER_TOKEN }}
+  call-reusable-docker-flow:
+    needs: check-tests
+    uses: ./.github/workflows/reusable-docker.yml
+    permissions:
+      contents: read
+      security-events: write
+    with:
+      docker_username: ${{ vars.DOCKER_USERNAME }}
+      image_name: github-actions-capstone
+      tag: latest
+    secrets:
+      docker_token: ${{ secrets.DOCKER_TOKEN }}
 
   deploy:
-     needs: call-reusable-docker-flow
-     runs-on: ubuntu-latest
-     environment: production
-     steps:
+    needs: call-reusable-docker-flow
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
       - name: Deploy
         env:
           IMAGE_URL: ${{ needs.call-reusable-docker-flow.outputs.image_url }}
         run: |
           echo "Deploying image: $IMAGE_URL to production"
-   
-      
-      
-      
-    
-    
-    
