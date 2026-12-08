@@ -1,3 +1,4 @@
+
 name: main pipeline
 
 on:
@@ -6,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  security-events: write
 
 jobs:
   call-build-test:
@@ -28,9 +30,6 @@ jobs:
   call-reusable-docker-flow:
     needs: check-tests
     uses: ./.github/workflows/reusable-docker.yml
-    permissions:
-      contents: read
-      security-events: write
     with:
       docker_username: ${{ vars.DOCKER_USERNAME }}
       image_name: github-actions-capstone
