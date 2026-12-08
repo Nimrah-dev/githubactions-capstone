@@ -47,7 +47,23 @@ jobs:
         id: sha
         run: echo "short_sha=$(echo $GITHUB_SHA | cut -c1-7)" >> "$GITHUB_OUTPUT"
 
-      - name: Build and push the image
+      - name: Build image (not pushed yet)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          push: false
+          tags: ${{ inputs.docker_username }}/${{ inputs.image_name }}:scan
+
+      - name: Scan image for vulnerabilities
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
+        with:
+          image-ref: ${{ inputs.docker_username }}/${{ inputs.image_name }}:scan
+          format: table
+          exit-code: '1'
+          severity: CRITICAL,HIGH
+
+      - name: push the image
         id: image
         uses: docker/build-push-action@v6
         with:
@@ -61,5 +77,5 @@ jobs:
       - name: Set image URL
         id: url
         env:
-          IMAGE: ${{ inputs.docker_username }}/${{ inputs.image_name }}:${{ inputs.tag }}
+           IMAGE: ${{ inputs.docker_username }}/${{ inputs.image_name }}:sha-${{ steps.sha.outputs.short_sha }}
         run: echo "image_url=$IMAGE" >> "$GITHUB_OUTPUT"
