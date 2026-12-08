@@ -4,9 +4,12 @@ on:
   schedule:
     - cron: '0 */12 * * *'
 
+permissions:
+  contents: read  
+
 jobs:
   health-check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest 
     env:
       IMAGE: ${{ vars.DOCKER_USERNAME }}/github-actions-capstone:latest
     steps:
