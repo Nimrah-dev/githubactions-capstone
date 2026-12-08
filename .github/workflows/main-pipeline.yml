@@ -3,6 +3,9 @@ name: main pipeline
 on:
   push:
     branches: [ main ]
+    
+permissions:
+  contents: read
 
 jobs:
   call-build-test:
