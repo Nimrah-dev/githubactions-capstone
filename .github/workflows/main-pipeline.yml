@@ -8,7 +8,7 @@ jobs:
   call-build-test:
     uses: ./.github/workflows/reusable-build-test.yml
     with:
-      node_version: '20'
+      node_version: '24'
       run_tests: true
 
   check-tests:
