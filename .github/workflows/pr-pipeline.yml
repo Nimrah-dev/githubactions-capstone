@@ -25,3 +25,14 @@ jobs:
             exit 1
           fi
           echo "PR checks passed for branch: $BRANCH"
+
+  dependency-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check dependencies for vulnerabilities
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: critical         
