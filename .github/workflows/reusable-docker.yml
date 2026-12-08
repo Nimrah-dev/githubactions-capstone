@@ -25,7 +25,11 @@ on:
       image_url:
         description: getting the image url
         value: ${{ jobs.build-and-push.outputs.image_url }}
-
+        
+permissions:
+  contents: read
+  security-events: write
+  
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
@@ -59,9 +63,15 @@ jobs:
         uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
         with:
           image-ref: ${{ inputs.docker_username }}/${{ inputs.image_name }}:scan
-          format: table
+          format: sarif
+          output: trivy-results.sarif
           exit-code: '1'
           severity: CRITICAL,HIGH
+
+      - name: Upload Trivy SARIF report
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: trivy-results.sarif    
 
       - name: push the image
         id: image
