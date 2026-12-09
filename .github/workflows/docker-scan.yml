@@ -8,7 +8,11 @@ on:
              image_name:
                  description: image name
                  type: string
-                 required: true     
+                 required: true 
+     
+permissions:
+  contents: read
+  security-events: write                 
 
 
 jobs:

@@ -5,11 +5,11 @@ on:
       image_name:
         description: image name
         type: string
-        required: true
+        required: false
       tag:
         description: image tag
         type: string
-        required: true
+        required: false
 
   schedule:
     - cron: '0 */12 * * *'
@@ -22,7 +22,7 @@ jobs:
   health-check:
     runs-on: ubuntu-latest 
     env:
-      IMAGE: ${{ vars.DOCKER_USERNAME }}/${{ inputs.image_name }}:${{ inputs.tag }}
+       IMAGE: ${{ vars.DOCKER_USERNAME }}/${{ inputs.image_name || 'github-capstone' }}:${{ inputs.tag || 'latest' }}
     steps:
       - name: Pull the docker image
         run: docker pull "$IMAGE"

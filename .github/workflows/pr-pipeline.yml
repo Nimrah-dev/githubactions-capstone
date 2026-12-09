@@ -12,6 +12,8 @@ jobs:
 
   call-code-quality:
     uses: ./.github/workflows/code-quality.yml
+    with: 
+      node-version: '24'
   
   call-dependency-scan:
     uses: ./.github/workflows/dependency-scan.yml

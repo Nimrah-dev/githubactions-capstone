@@ -24,4 +24,4 @@ jobs:
                 target: 'http://localhost:3000'
                 token: ${{ secrets.GITHUB_TOKEN }}
                 fail_action: false
-                allow_issue_writting: false
+                allow_issue_writing: false

@@ -7,7 +7,7 @@ on:
 
 jobs:
     deploy:
-        runs-on: slef-hosted
+        runs-on: self-hosted
         steps:
             - name: Checkout code
               uses: actions/checkout@v7
@@ -18,7 +18,8 @@ jobs:
                 username: ${{ vars.DOCKER_USERNAME }}
                 password: ${{ secrets.DOCKER_TOKEN }}
 
-            - name: Deploy to the container wit docker compose
-              run: |
-                docker compose pull
-                docker compose up -d
+            - name: Pull image
+              run: docker pull ${{ vars.DOCKER_USERNAME }}/github-capstone:latest
+
+            - name: Run container
+              run: docker run -d --name github-capstone -p 3000:3000 ${{ vars.DOCKER_USERNAME }}/github-capstone:latest  

@@ -10,7 +10,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: code checkout
-              uses: actions/checkout@v
+              uses: actions/checkout@v7
 
             - name: sonarqube scan
               uses: SonarSource/sonarqube-scan-action@v8.2.0
