@@ -1,1 +1,27 @@
 # Goal - to ensure my runnning application is free from OWASP top 10 security issues
+name: dast
+
+on:
+    workflow_call:
+
+jobs:   
+    scan:
+        runs-on: self-hosted
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+
+            - name: wait for service to be healthy
+              run: |
+                 timeout 60s bash -c 'until curl -fsS http://localhost:3000/health; do
+                    sleep 5
+                 done'
+
+                
+            - name: OWASP ZAP baseline scan
+              uses: zaproxy/action-full-scan@v0.13.0
+              with:
+                target: 'http://localhost:3000'
+                token: ${{ secrets.GITHUB_TOKEN }}
+                fail_action: false
+                allow_issue_writting: false

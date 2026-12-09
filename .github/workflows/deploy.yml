@@ -1,0 +1,24 @@
+# Goal - to deploy the built images form CI steps once workflow is success
+
+name: CD
+
+on:
+    workflow_call:
+
+jobs:
+    deploy:
+        runs-on: slef-hosted
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7
+
+            - name: Login into Docker
+              uses: docker/login-action@v3
+              with:
+                username: ${{ vars.DOCKER_USERNAME }}
+                password: ${{ secrets.DOCKER_TOKEN }}
+
+            - name: Deploy to the container wit docker compose
+              run: |
+                docker compose pull
+                docker compose up -d
