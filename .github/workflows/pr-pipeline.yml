@@ -9,19 +9,32 @@ permissions:
   contents: read
 
 jobs:
-  call-build-test:
-    uses: ./.github/workflows/reusable-build-test.yml
+
+  call-code-quality:
+    uses: ./.github/workflows/code-quality.yml
+
+  call-code-test:
+    uses: ./.github/workflows/code-tests.yml
+    
     with:
       node_version: '24'
       run_tests: true
 
+  
+  call-dependency-scan:
+    uses: ./.github/workflows/dependency-scan.yml
+
+  call-secret-scanning:
+    uses: ./.github/workflows/secret-scanning.yml  
+    
+
   pr-comment:
     runs-on: ubuntu-latest
-    needs: call-build-test
+    needs: call-dependency-scan
     steps:
       - name: Check the test result
         env:
-          TEST_RESULT: ${{ needs.call-build-test.outputs.test_result }}
+          TEST_RESULT: ${{ needs.call-dependency-scan.outputs.test_result }}
           BRANCH: ${{ github.head_ref }}
         run: |
           if [ "$TEST_RESULT" != "passed" ]; then
@@ -30,13 +43,4 @@ jobs:
           fi
           echo "PR checks passed for branch: $BRANCH"
 
-  dependency-review:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out the code
-        uses: actions/checkout@v4
-
-      - name: Check dependencies for vulnerabilities
-        uses: actions/dependency-review-action@v4
-        with:
-          fail-on-severity: critical
+  

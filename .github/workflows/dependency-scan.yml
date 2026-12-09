@@ -1,0 +1,26 @@
+# Goal - I have to ensure the packges & deependcies have been audited for security
+
+name: dependency-scan
+
+on:
+    workflow_call:
+
+jobs:
+    dependency-scan:
+        runs-on: ubuntu-latest
+        steps:
+            - name: code checkout
+              uses: actions/checkout@v7   
+
+            - name: Check dependencies for vulnerabilities
+              uses: actions/dependency-review-action@v4
+              with:
+                 fail-on-severity: critical
+
+            - name: upload report to artifact
+              if: always ()
+              uses: actions/upload-artifact@v4   
+              with:
+                name: node vuln check
+                path: reports/ node-vulnerability-report.txt
+                retention-days: 5

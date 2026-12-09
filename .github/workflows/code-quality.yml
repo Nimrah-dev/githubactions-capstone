@@ -1,0 +1,37 @@
+# Goal - I have to do SAST  for my code
+
+name: code-quality
+
+on:
+    workflow_call:
+        inputs:
+            node-version:
+               type: string
+               required: true
+            run_tests:
+                 type: boolean
+                 default: true   
+
+
+jobs:
+    code-quality:
+        runs-on: ubuntu-latest
+        steps:
+            - name: code checkout
+              uses:    actions/checkout@v7
+
+            - name: Set up Node.js
+              uses: actions/setup-node@v7
+              with:
+                 node-version: ${{ inputs.node-version }}
+                 cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: run linter
+              run:  npm run lint
+
+            - name: Run tests
+              if: ${{ inputs.run_tests }}
+              run: npm test  

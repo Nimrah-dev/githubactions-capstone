@@ -1,9 +1,20 @@
 name: healthcheck
 on:
   workflow_dispatch: 
+     inputs:
+      image_name:
+        description: image name
+        type: string
+        required: true
+      tag:
+        description: image tag
+        type: string
+        required: true
+
   schedule:
     - cron: '0 */12 * * *'
-
+  
+   
 permissions:
   contents: read  
 
@@ -11,7 +22,7 @@ jobs:
   health-check:
     runs-on: ubuntu-latest 
     env:
-      IMAGE: ${{ vars.DOCKER_USERNAME }}/github-actions-capstone:latest
+      IMAGE: ${{ vars.DOCKER_USERNAME }}/${{ inputs.image_name }}:${{ inputs.tag }}
     steps:
       - name: Pull the docker image
         run: docker pull "$IMAGE"

@@ -1,0 +1,42 @@
+name: DevSecOps
+
+on:
+    push:
+        branches: [main]
+
+jobs: 
+    # code stage ( with shift left )
+    code-quality:
+        uses: ./.github/workflows/code-quality.yml
+        with:
+            node-version: 24
+            run_tests: true
+
+    # secret scanning
+    secret-scanning:
+        uses: ./.github/workflows/secret-scanning.yml
+
+    #dependency check
+    dependency-check:
+        uses: ./.github/workflows/dependency-scan.yml
+        
+     # docker checks
+    docker-checks:
+        uses: ./.github/workflows/docker-scan.yml
+        secrets: inherit
+        with:
+             image_name: github-capstone
+      
+    # sonarqube scan
+    sonar-scan:
+        uses: ./.github/workflows/sonarscan.yml
+        
+    # push to docker hub
+    build-and-push:
+        needs: [code-quality, secret-scanning, dependency-check, docker-checks, sonar-scan ]
+        uses: ./.github/workflows/reusable.docker.yml   
+        with:
+             image_name: github-capstone
+             tag: scan  
+             secrets: inherit
+
