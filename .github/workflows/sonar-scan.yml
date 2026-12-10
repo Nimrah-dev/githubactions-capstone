@@ -12,6 +12,9 @@ jobs:
             - name: code checkout
               uses: actions/checkout@v7
 
+            - name: Check SonarQube connection
+              run: curl -s http://localhost:9000/api/server/version  
+
             - name: sonarqube scan
               uses: SonarSource/sonarqube-scan-action@v8.2.0
               env:
