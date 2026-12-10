@@ -1,25 +1,29 @@
-# Goal - to deploy the built images form CI steps once workflow is success
+
+# Goal - to deploy the built images from CI steps once workflow is successful
 
 name: CD
 
 on:
-    workflow_call:
+  workflow_call:
 
 jobs:
-    deploy:
-        runs-on: self-hosted
-        steps:
-            - name: Checkout code
-              uses: actions/checkout@v7
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
 
-            - name: Login into Docker
-              uses: docker/login-action@v3
-              with:
-                username: ${{ vars.DOCKER_USERNAME }}
-                password: ${{ secrets.DOCKER_TOKEN }}
+      - name: Login into Docker
+        uses: docker/login-action@v3
+        with:
+          username: ${{ vars.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
 
-            - name: Pull image
-              run: docker pull ${{ vars.DOCKER_USERNAME }}/github-capstone:latest
+      - name: Pull image
+        run: docker pull ${{ vars.DOCKER_USERNAME }}/github-capstone:latest
 
-            - name: Run container
-              run: docker run -d --name github-capstone -p 3000:3000 ${{ vars.DOCKER_USERNAME }}/github-capstone:latest  
+      - name: Remove old container
+        run: docker rm -f github-capstone || true
+
+      - name: Run container
+        run: docker run -d --name github-capstone -p 3000:3000 ${{ vars.DOCKER_USERNAME }}/github-capstone:latest
