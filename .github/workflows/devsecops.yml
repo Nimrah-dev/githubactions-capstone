@@ -36,6 +36,7 @@ jobs:
     # sonarqube scan
     sonar-scan:
         uses: ./.github/workflows/sonar-scan.yml
+        secrets: inherit
         
     # push to docker hub
     build-and-push:
