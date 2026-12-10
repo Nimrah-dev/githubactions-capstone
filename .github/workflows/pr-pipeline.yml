@@ -20,6 +20,17 @@ jobs:
 
   call-secret-scanning:
     uses: ./.github/workflows/secret-scanning.yml  
-    
+
+  call-docker-scan:
+    uses: ./.github/workflows/docker-scan.yml
+    permissions:
+      contents: read
+      security-events: write
+    with:
+      image_name: github-capstone
+
+  call-sonar-scan:
+    uses: ./.github/workflows/sonar-scan.yml
+
 
  
