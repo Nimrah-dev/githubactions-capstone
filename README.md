@@ -130,9 +130,3 @@ npm start
 
 Open http://localhost:3000.
 
-## What I would add next
-
-- **Run the DevSecOps workflow on every push to `main`.** It is manual for now.
-- **Branch protection.** Require the pull request checks to pass before merging.
-- **Fail on the SonarQube quality gate.** The scan currently reports without blocking.
-- **Pin every action to a commit SHA.** Only the Trivy action is pinned so far.
