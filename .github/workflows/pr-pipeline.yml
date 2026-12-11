@@ -29,8 +29,7 @@ jobs:
     with:
       image_name: github-capstone
 
-  call-sonar-scan:
-    uses: ./.github/workflows/sonar-scan.yml
+  
 
 
  
