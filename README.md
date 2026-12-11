@@ -1,4 +1,4 @@
-# DevSecOps Pipeline with GitHub Actions
+# DevSecOps Pipeline with GitHub Actionsss
 
 [![PR Pipeline](https://github.com/Nimrah-dev/githubactions-capstone/actions/workflows/pr-pipeline.yml/badge.svg?event=pull_request)](https://github.com/Nimrah-dev/githubactions-capstone/actions/workflows/pr-pipeline.yml)
 [![DevSecOps](https://github.com/Nimrah-dev/githubactions-capstone/actions/workflows/devsecops.yml/badge.svg)](https://github.com/Nimrah-dev/githubactions-capstone/actions/workflows/devsecops.yml)
